@@ -1,0 +1,65 @@
+spring:
+  application:
+    name: employee-email-app
+  
+  # Database Configuration
+  datasource:
+    url: jdbc:postgresql://localhost:5432/employee_db
+    username: postgres
+    password: admin
+    driver-class-name: org.postgresql.Driver
+  
+  # JPA Configuration
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+  
+  # Mail Configuration (Update with your email settings)
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: pradyumnavangari@gmail.com
+    password: ddrl vvzz lngo wmgp
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+  
+  # Freemarker Configuration
+  freemarker:
+    template-loader-path: classpath:/templates/
+    suffix: .ftlh
+
+  # Thymeleaf Configuration
+  thymeleaf:
+    prefix: classpath:/templates/
+    suffix: .html
+    cache: false
+
+# Swagger/OpenAPI Configuration
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+
+# Liquibase Configuration
+liquibase:
+  change-log: classpath:/db/changelog/db.changelog-master.yaml
+
+# Server Configuration
+server:
+  port: 8080
+
+# Logging Configuration
+logging:
+  level:
+    org.hibernate: INFO
+    com.example: DEBUG
